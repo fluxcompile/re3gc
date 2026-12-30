@@ -1,0 +1,48 @@
+# Resident Evil 3: Nemesis (USA) for GameCube - GLEE08
+# Options: https://github.com/encounter/dtk-template/blob/main/config/GAMEID/config.example.yml
+# Built Nov 26 2002 (CAPCOM build string) against the Jun 5 2002 Dolphin SDK.
+# All game code is in main.dol: there are no RELs.
+object_base: orig/GLEE08
+object: sys/main.dol
+hash: 5c77bbebef74a732747bfe82bc779a6a07cf038a
+symbols: config/GLEE08/symbols.txt
+splits: config/GLEE08/splits.txt
+mw_comment_version: 10
+# Two main.c work buffers that no code names; MWLD would strip them.
+force_active:
+- lbl_802890B0
+- lbl_802F1080
+# em20.c's Set_run_motion reads mot_tbl as `addi r5, r31, mot_tbl+1@sda21` then `lbzx` with r13;
+# dtk does not see an SDA21 relocation on a non-r13 base.
+add_relocations:
+- source: .text:0x80033A40
+  type: sda21
+  target: mot_tbl+0x1
+# Plain bytes, not pointers: two words of st_file.c's first .data table.
+block_relocations:
+- source: .data:0x80217668
+- source: .data:0x8021768C
+# Buffer offsets, not pointers: opening.c's Opening_file_tbl and Opening_bg_tbl (used as
+# Free_work_buf + (x & 0x1FFFFF)), whose values fall in .text.
+- source: .data:0x802091C0
+- source: .data:0x802091C4
+- source: .data:0x802091C8
+- source: .data:0x802091CC
+- source: .data:0x802091D0
+- source: .data:0x802091D4
+- source: .data:0x802091D8
+- source: .data:0x802091DC
+- source: .data:0x802091E0
+- source: .sdata:0x805D87D0
+- source: .sdata:0x805D87D4
+# Byte tables, not pointers, whose words happen to fall in a section: config.c (0x80209420),
+# sce0.c (0x8020DF38, 0x8020DF80) and om_tile.c (0x80204988-0x8020499C, halfwords 0x8000).
+- source: .data:0x80209420
+- source: .data:0x8020DF38
+- source: .data:0x8020DF80
+- source: .data:0x80204988
+- source: .data:0x8020498C
+- source: .data:0x80204990
+- source: .data:0x80204994
+- source: .data:0x80204998
+- source: .data:0x8020499C

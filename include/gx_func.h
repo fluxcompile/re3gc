@@ -1,0 +1,90 @@
+#ifndef GX_FUNC_H
+#define GX_FUNC_H
+
+#include "gx_types.h"
+
+extern char GXNtsc240Ds[];
+extern GXRenderModeObj GXNtsc480Int;
+extern GXRenderModeObj GXNtsc480IntAa;
+extern GXRenderModeObj GXNtsc480IntDf;
+
+void C_MTXLookAt(Mtx m, Vec *camPos, Vec *camUp, Vec *target);
+void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f);
+void C_MTXPerspective(Mtx44 m, float fovy, float aspect, float n, float f);
+void GXBegin(int type, int vtxfmt, u16 n);
+void GXClearVtxDesc(void);
+void GXCopyTex(void *dest, GXBool clear);
+void GXFlush(void);
+void GXGetProjectionv(f32 *pm);
+void GXGetScissor(u32 *left, u32 *top, u32 *wd, u32 *ht);
+ulong GXGetTexBufferSize(u16 w, u16 h, ulong fmt, GXBool mipmap, u8 max_lod);
+void GXGetViewportv(f32 *vp);
+GXFifoObj *GXInit(void *base, u32 size);
+void GXInitLightAttn(void *pLt, float a0, float a1, float a2, float k0, float k1, float k2);
+void GXInitLightColor();
+void GXInitLightPos(void *obj, float x, float y, float z);
+void GXInitTexObj(GXTexObj *obj, void *image, u16 w, u16 h, long fmt, long wrap_s, long wrap_t, GXBool mipmap);
+void GXInitTexObjCI(GXTexObj *obj, void *image, u16 w, u16 h, int format, int wrap_s, int wrap_t, GXBool mipmap, u32 tlut_name);
+void GXInitTexObjLOD(GXTexObj *obj, int min_filt, int mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, GXBool bias_clamp, GXBool edge_lod, int max_aniso);
+void GXInitTlutObj(GXTlutObj *obj, void *lut, int fmt, u16 n);
+void GXInvalidateTexAll(void);
+void GXInvalidateVtxCache(void);
+void GXLoadLightObjImm();
+void GXLoadNrmMtxImm(f32[3][4], u32);
+void GXLoadPosMtxImm(Mtx mtx, u32 id);
+void GXLoadTexMtxImm(f32[][4], unsigned long, int);
+void GXLoadTexObj(GXTexObj *obj, int id);
+void GXLoadTlut(GXTlutObj *obj, u32 name);
+void GXPixModeSync(void);
+void GXProject(f32 x, f32 y, f32 z, Mtx mtx, f32 *pm, f32 *vp, f32 *sx, f32 *sy, f32 *sz);
+void GXSetAlphaCompare(int comp0, u8 ref0, int op, int comp1, u8 ref1);
+void GXSetAlphaUpdate(GXBool enable);
+void GXSetArray(int attr, void *base, u8 stride);
+void GXSetBlendMode(int type, int src_factor, int dst_factor, int op);
+void GXSetChanAmbColor(int chan, GXColor color);
+void GXSetChanCtrl(int chan, GXBool enable, int amb_src, int mat_src, u32 light_mask, int diff_fn, int attn_fn);
+void GXSetChanMatColor(int chan, GXColor color);
+void GXSetColorUpdate(GXBool enable);
+void GXSetCopyFilter(uchar aa, uchar sample_pattern[12][2], uchar vf, uchar vfilter[7]);
+void GXSetCullMode(int mode);
+void GXSetCurrentMtx(u32 id);
+void GXSetLineWidth(u8 width, int texOffsets);
+void GXSetNumChans(u8 n);
+void GXSetNumTevStages(u8 n);
+void GXSetNumTexGens(u8 n);
+void GXSetPointSize(u8 size, int texOffsets);
+void GXSetProjection(Mtx44 m, int type);
+void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
+void GXSetTevAlphaIn(int stage, int a, int b, int c, int d);
+void GXSetTevAlphaOp(long stage, long op, long bias, long scale, GXBool clamp, long out_reg);
+void GXSetTevColor(int id, GXColor color);
+void GXSetTevColorIn(long stage, long a, long b, long c, long d);
+void GXSetTevColorOp(long stage, long op, long bias, long scale, GXBool clamp, long out_reg);
+void GXSetTevDirect(int tev_stage);
+void GXSetTevOp(int id, int mode);
+void GXSetTevOrder(int stage, int coord, int map, int color);
+void GXSetTevSwapMode(int stage, int ras_sel, int tex_sel);
+void GXSetTevSwapModeTable(int table, int red, int green, int blue, int alpha);
+void GXSetTexCoordGen2(int dst_coord, int func, int src_param, u32 mtx, GXBool normalize, u32 pt_mtx);
+void GXSetTexCopyDst(u16 w, u16 h, int fmt, GXBool mipmap);
+void GXSetTexCopySrc(u16 left, u16 top, u16 w, u16 h);
+void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
+void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field);
+void GXSetVtxAttrFmt(long fmt, long attr, long cnt, long type, u8 frac);
+void GXSetVtxDesc(int attr, int type);
+void GXSetZCompLoc(GXBool before_tex);
+void GXSetZMode(GXBool compare, int func, GXBool update);
+void MTXRotRad(Mtx m, char axis, float rad);
+void PSMTXCopy(const Mtx src, Mtx dst);
+void PSMTXIdentity(Mtx m);
+u32 PSMTXInverse(const Mtx, Mtx);
+void PSMTXMultVecSR();
+void PSMTXScale(Mtx m, f32 x, f32 y, f32 z);
+void PSMTXTrans(Mtx m, float x, float y, float z);
+void PSMTXTranspose(const Mtx, Mtx);
+void PSVECAdd();
+float PSVECDistance(Vec *a, Vec *b);
+float PSVECMag(Vec *v);
+void PSVECScale();
+
+#endif
